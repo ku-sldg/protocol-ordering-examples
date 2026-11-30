@@ -17,114 +17,114 @@ Require Import ProtocolOrderingExamples.KerVmVcSys.
 
 Require Import ProtocolOrderingExamples.myOrderingHelper.
 
-Lemma advOrder_VcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys VcSys = equiv.
+Lemma advOrder_VcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys VcSys = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_VcSys_vs_VcSys | exact leq_advOrder_VcSys_vs_VcSys].
 Qed.
 
-Lemma advOrder_VcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys KerVcSys = leq.
+Lemma advOrder_VcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys KerVcSys = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_VcSys_vs_KerVcSys | exact nleq_advOrder_KerVcSys_vs_VcSys].
 Qed.
 
-Lemma advOrder_VcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys RtmKerVcSys = leq.
+Lemma advOrder_VcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys RtmKerVcSys = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_VcSys_vs_RtmKerVcSys | exact nleq_advOrder_RtmKerVcSys_vs_VcSys].
 Qed.
 
-Lemma advOrder_VcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys KerVmVcSys = leq.
+Lemma advOrder_VcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) VcSys KerVmVcSys = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_VcSys_vs_KerVmVcSys | exact nleq_advOrder_KerVmVcSys_vs_VcSys].
 Qed.
 
-Lemma advOrder_KerVcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys VcSys = geq.
+Lemma advOrder_KerVcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys VcSys = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_KerVcSys_vs_VcSys | exact leq_advOrder_VcSys_vs_KerVcSys].
 Qed.
 
-Lemma advOrder_KerVcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys KerVcSys = equiv.
+Lemma advOrder_KerVcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys KerVcSys = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_KerVcSys_vs_KerVcSys | exact leq_advOrder_KerVcSys_vs_KerVcSys].
 Qed.
 
-Lemma advOrder_KerVcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys RtmKerVcSys = leq.
+Lemma advOrder_KerVcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys RtmKerVcSys = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_KerVcSys_vs_RtmKerVcSys | exact nleq_advOrder_RtmKerVcSys_vs_KerVcSys].
 Qed.
 
-Lemma advOrder_KerVcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys KerVmVcSys = equiv.
+Lemma advOrder_KerVcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVcSys KerVmVcSys = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_KerVcSys_vs_KerVmVcSys | exact leq_advOrder_KerVmVcSys_vs_KerVcSys].
 Qed.
 
-Lemma advOrder_RtmKerVcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys VcSys = geq.
+Lemma advOrder_RtmKerVcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys VcSys = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_RtmKerVcSys_vs_VcSys | exact leq_advOrder_VcSys_vs_RtmKerVcSys].
 Qed.
 
-Lemma advOrder_RtmKerVcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys KerVcSys = geq.
+Lemma advOrder_RtmKerVcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys KerVcSys = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_RtmKerVcSys_vs_KerVcSys | exact leq_advOrder_KerVcSys_vs_RtmKerVcSys].
 Qed.
 
-Lemma advOrder_RtmKerVcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys RtmKerVcSys = equiv.
+Lemma advOrder_RtmKerVcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys RtmKerVcSys = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_RtmKerVcSys_vs_RtmKerVcSys | exact leq_advOrder_RtmKerVcSys_vs_RtmKerVcSys].
 Qed.
 
-Lemma advOrder_RtmKerVcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys KerVmVcSys = geq.
+Lemma advOrder_RtmKerVcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) RtmKerVcSys KerVmVcSys = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_RtmKerVcSys_vs_KerVmVcSys | exact leq_advOrder_KerVmVcSys_vs_RtmKerVcSys].
 Qed.
 
-Lemma advOrder_KerVmVcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys VcSys = geq.
+Lemma advOrder_KerVmVcSys_vs_VcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys VcSys = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_KerVmVcSys_vs_VcSys | exact leq_advOrder_VcSys_vs_KerVmVcSys].
 Qed.
 
-Lemma advOrder_KerVmVcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys KerVcSys = equiv.
+Lemma advOrder_KerVmVcSys_vs_KerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys KerVcSys = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_KerVmVcSys_vs_KerVcSys | exact leq_advOrder_KerVcSys_vs_KerVmVcSys].
 Qed.
 
-Lemma advOrder_KerVmVcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys RtmKerVcSys = leq.
+Lemma advOrder_KerVmVcSys_vs_RtmKerVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys RtmKerVcSys = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_KerVmVcSys_vs_RtmKerVcSys | exact nleq_advOrder_RtmKerVcSys_vs_KerVmVcSys].
 Qed.
 
-Lemma advOrder_KerVmVcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys KerVmVcSys = equiv.
+Lemma advOrder_KerVmVcSys_vs_KerVmVcSys : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) KerVmVcSys KerVmVcSys = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_KerVmVcSys_vs_KerVmVcSys | exact leq_advOrder_KerVmVcSys_vs_KerVmVcSys].
 Qed.

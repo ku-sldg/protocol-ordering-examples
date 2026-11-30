@@ -20,345 +20,345 @@ Require Import ProtocolOrderingExamples.P7.
 
 Require Import ProtocolOrderingExamples.myOrderingHelper.
 
-Lemma advOrder_P1_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P1 = equiv.
+Lemma advOrder_P1_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P1 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P1_vs_P1 | exact leq_advOrder_P1_vs_P1].
 Qed.
 
-Lemma advOrder_P1_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P2 = geq.
+Lemma advOrder_P1_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P2 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P1_vs_P2 | exact leq_advOrder_P2_vs_P1].
 Qed.
 
-Lemma advOrder_P1_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P3 = equiv.
+Lemma advOrder_P1_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P3 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P1_vs_P3 | exact leq_advOrder_P3_vs_P1].
 Qed.
 
-Lemma advOrder_P1_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P4 = geq.
+Lemma advOrder_P1_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P4 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P1_vs_P4 | exact leq_advOrder_P4_vs_P1].
 Qed.
 
-Lemma advOrder_P1_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P5 = geq.
+Lemma advOrder_P1_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P5 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P1_vs_P5 | exact leq_advOrder_P5_vs_P1].
 Qed.
 
-Lemma advOrder_P1_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P6 = geq.
+Lemma advOrder_P1_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P6 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P1_vs_P6 | exact leq_advOrder_P6_vs_P1].
 Qed.
 
-Lemma advOrder_P1_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P7 = equiv.
+Lemma advOrder_P1_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P7 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P1_vs_P7 | exact leq_advOrder_P7_vs_P1].
 Qed.
 
-Lemma advOrder_P2_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P1 = leq.
+Lemma advOrder_P2_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P1 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P2_vs_P1 | exact nleq_advOrder_P1_vs_P2].
 Qed.
 
-Lemma advOrder_P2_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P2 = equiv.
+Lemma advOrder_P2_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P2 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P2_vs_P2 | exact leq_advOrder_P2_vs_P2].
 Qed.
 
-Lemma advOrder_P2_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P3 = leq.
+Lemma advOrder_P2_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P3 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P2_vs_P3 | exact nleq_advOrder_P3_vs_P2].
 Qed.
 
-Lemma advOrder_P2_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P4 = incomparable.
+Lemma advOrder_P2_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P4 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P2_vs_P4 | exact nleq_advOrder_P4_vs_P2].
 Qed.
 
-Lemma advOrder_P2_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P5 = incomparable.
+Lemma advOrder_P2_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P5 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P2_vs_P5 | exact nleq_advOrder_P5_vs_P2].
 Qed.
 
-Lemma advOrder_P2_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P6 = incomparable.
+Lemma advOrder_P2_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P6 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P2_vs_P6 | exact nleq_advOrder_P6_vs_P2].
 Qed.
 
-Lemma advOrder_P2_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P7 = leq.
+Lemma advOrder_P2_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P7 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P2_vs_P7 | exact nleq_advOrder_P7_vs_P2].
 Qed.
 
-Lemma advOrder_P3_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P1 = equiv.
+Lemma advOrder_P3_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P1 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P3_vs_P1 | exact leq_advOrder_P1_vs_P3].
 Qed.
 
-Lemma advOrder_P3_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P2 = geq.
+Lemma advOrder_P3_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P2 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P3_vs_P2 | exact leq_advOrder_P2_vs_P3].
 Qed.
 
-Lemma advOrder_P3_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P3 = equiv.
+Lemma advOrder_P3_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P3 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P3_vs_P3 | exact leq_advOrder_P3_vs_P3].
 Qed.
 
-Lemma advOrder_P3_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P4 = geq.
+Lemma advOrder_P3_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P4 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P3_vs_P4 | exact leq_advOrder_P4_vs_P3].
 Qed.
 
-Lemma advOrder_P3_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P5 = geq.
+Lemma advOrder_P3_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P5 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P3_vs_P5 | exact leq_advOrder_P5_vs_P3].
 Qed.
 
-Lemma advOrder_P3_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P6 = geq.
+Lemma advOrder_P3_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P6 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P3_vs_P6 | exact leq_advOrder_P6_vs_P3].
 Qed.
 
-Lemma advOrder_P3_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P7 = equiv.
+Lemma advOrder_P3_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P3 P7 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P3_vs_P7 | exact leq_advOrder_P7_vs_P3].
 Qed.
 
-Lemma advOrder_P4_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P1 = leq.
+Lemma advOrder_P4_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P1 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P4_vs_P1 | exact nleq_advOrder_P1_vs_P4].
 Qed.
 
-Lemma advOrder_P4_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P2 = incomparable.
+Lemma advOrder_P4_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P2 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P4_vs_P2 | exact nleq_advOrder_P2_vs_P4].
 Qed.
 
-Lemma advOrder_P4_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P3 = leq.
+Lemma advOrder_P4_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P3 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P4_vs_P3 | exact nleq_advOrder_P3_vs_P4].
 Qed.
 
-Lemma advOrder_P4_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P4 = equiv.
+Lemma advOrder_P4_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P4 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P4_vs_P4 | exact leq_advOrder_P4_vs_P4].
 Qed.
 
-Lemma advOrder_P4_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P5 = incomparable.
+Lemma advOrder_P4_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P5 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P4_vs_P5 | exact nleq_advOrder_P5_vs_P4].
 Qed.
 
-Lemma advOrder_P4_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P6 = leq.
+Lemma advOrder_P4_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P6 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P4_vs_P6 | exact nleq_advOrder_P6_vs_P4].
 Qed.
 
-Lemma advOrder_P4_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P7 = leq.
+Lemma advOrder_P4_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P4 P7 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P4_vs_P7 | exact nleq_advOrder_P7_vs_P4].
 Qed.
 
-Lemma advOrder_P5_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P1 = leq.
+Lemma advOrder_P5_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P1 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P5_vs_P1 | exact nleq_advOrder_P1_vs_P5].
 Qed.
 
-Lemma advOrder_P5_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P2 = incomparable.
+Lemma advOrder_P5_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P2 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P5_vs_P2 | exact nleq_advOrder_P2_vs_P5].
 Qed.
 
-Lemma advOrder_P5_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P3 = leq.
+Lemma advOrder_P5_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P3 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P5_vs_P3 | exact nleq_advOrder_P3_vs_P5].
 Qed.
 
-Lemma advOrder_P5_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P4 = incomparable.
+Lemma advOrder_P5_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P4 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P5_vs_P4 | exact nleq_advOrder_P4_vs_P5].
 Qed.
 
-Lemma advOrder_P5_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P5 = equiv.
+Lemma advOrder_P5_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P5 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P5_vs_P5 | exact leq_advOrder_P5_vs_P5].
 Qed.
 
-Lemma advOrder_P5_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P6 = incomparable.
+Lemma advOrder_P5_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P6 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P5_vs_P6 | exact nleq_advOrder_P6_vs_P5].
 Qed.
 
-Lemma advOrder_P5_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P7 = leq.
+Lemma advOrder_P5_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P5 P7 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P5_vs_P7 | exact nleq_advOrder_P7_vs_P5].
 Qed.
 
-Lemma advOrder_P6_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P1 = leq.
+Lemma advOrder_P6_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P1 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P6_vs_P1 | exact nleq_advOrder_P1_vs_P6].
 Qed.
 
-Lemma advOrder_P6_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P2 = incomparable.
+Lemma advOrder_P6_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P2 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P6_vs_P2 | exact nleq_advOrder_P2_vs_P6].
 Qed.
 
-Lemma advOrder_P6_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P3 = leq.
+Lemma advOrder_P6_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P3 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P6_vs_P3 | exact nleq_advOrder_P3_vs_P6].
 Qed.
 
-Lemma advOrder_P6_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P4 = geq.
+Lemma advOrder_P6_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P4 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P6_vs_P4 | exact leq_advOrder_P4_vs_P6].
 Qed.
 
-Lemma advOrder_P6_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P5 = incomparable.
+Lemma advOrder_P6_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P5 = undecided.
 Proof.
-    apply (order_incomparable_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (undecided_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P6_vs_P5 | exact nleq_advOrder_P5_vs_P6].
 Qed.
 
-Lemma advOrder_P6_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P6 = equiv.
+Lemma advOrder_P6_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P6 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P6_vs_P6 | exact leq_advOrder_P6_vs_P6].
 Qed.
 
-Lemma advOrder_P6_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P7 = leq.
+Lemma advOrder_P6_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P6 P7 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P6_vs_P7 | exact nleq_advOrder_P7_vs_P6].
 Qed.
 
-Lemma advOrder_P7_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P1 = equiv.
+Lemma advOrder_P7_vs_P1 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P1 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P7_vs_P1 | exact leq_advOrder_P1_vs_P7].
 Qed.
 
-Lemma advOrder_P7_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P2 = geq.
+Lemma advOrder_P7_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P2 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P7_vs_P2 | exact leq_advOrder_P2_vs_P7].
 Qed.
 
-Lemma advOrder_P7_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P3 = equiv.
+Lemma advOrder_P7_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P3 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P7_vs_P3 | exact leq_advOrder_P3_vs_P7].
 Qed.
 
-Lemma advOrder_P7_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P4 = geq.
+Lemma advOrder_P7_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P4 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P7_vs_P4 | exact leq_advOrder_P4_vs_P7].
 Qed.
 
-Lemma advOrder_P7_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P5 = geq.
+Lemma advOrder_P7_vs_P5 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P5 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P7_vs_P5 | exact leq_advOrder_P5_vs_P7].
 Qed.
 
-Lemma advOrder_P7_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P6 = geq.
+Lemma advOrder_P7_vs_P6 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P6 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P7_vs_P6 | exact leq_advOrder_P6_vs_P7].
 Qed.
 
-Lemma advOrder_P7_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P7 = equiv.
+Lemma advOrder_P7_vs_P7 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P7 P7 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P7_vs_P7 | exact leq_advOrder_P7_vs_P7].
 Qed.

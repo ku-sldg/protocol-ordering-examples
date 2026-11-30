@@ -25,11 +25,11 @@ Qed.
 
 Lemma nleq_advOrder_base_P3_vs_P2 : ~ set_ordering.leq (makeTrianglelefteq advOrder_base) P3 P2.
 Proof.
-    apply (not_leq_intro _ _ (P3.A0 :: P3.A1 :: P3.A2 :: P3.A3 :: nil) _ P2.A4); [in_at 4 | reflexivity |].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A0 P2.A4 (6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A1 P2.A4 (6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A2 P2.A4 (7 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A3 P2.A4 (6 :: nil : list nat)|].
+    apply (not_leq_intro _ _ (P3.A0 :: P3.A1 :: P3.A2 :: P3.A3 :: nil) _ P2.A5); [in_at 5 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A0 P2.A5 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A1 P2.A5 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A2 P2.A5 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_base) P3.A3 P2.A5 (7 :: nil : list nat)|].
     apply Forall_nil.
 Qed.
 

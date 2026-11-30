@@ -178,11 +178,11 @@ class Prover:
     def order(self, O, P, Q):
         pq_holds, pq_name = self.leq(O, P, Q)
         qp_holds, qp_name = self.leq(O, Q, P)
-        verdict = {(True, True): 'equiv', 
-                   (True, False): 'leq',
-                   (False, True): 'geq', 
-                   (False, False): 'incomparable'}[(pq_holds, qp_holds)]
-        return verdict, ('apply (order_%s_intro _ %s %s\n'
+        verdict = {(True, True): 'either', 
+                   (True, False): 'preferSecond',
+                   (False, True): 'preferFirst', 
+                   (False, False): 'undecided'}[(pq_holds, qp_holds)]
+        return verdict, ('apply (%s_intro _ %s %s\n'
                          '        %s %s);\n'
                          '    [exact %s | exact %s].' % (verdict, O.dec, O.refl, O.antisym, O.trans, pq_name, qp_name))
 
@@ -197,24 +197,24 @@ class Prover:
             return holds, 'discriminate | intros _; exact %s' % name
 
         if mn_holds and nm_holds:
-            # torder_equiv_intro: 
+            # t_either_intro: 
             # Check tstar in both directions
             mn_star_holds, mn_star_name = star(M, N)
             nm_star_holds, nm_star_name = star(N, M)
-            return '(equiv, %s)' % bool_coq(mn_star_holds and nm_star_holds), \
-                'apply (torder_equiv_intro _ %s _ _ %s %s); [exact %s | exact %s | %s | %s].' % (
+            return '(either, %s)' % bool_coq(mn_star_holds and nm_star_holds), \
+                'apply (t_either_intro _ %s _ _ %s %s); [exact %s | exact %s | %s | %s].' % (
                     O.dec, bool_coq(mn_star_holds), bool_coq(nm_star_holds), mn_name, nm_name, mn_star_name, nm_star_name)      
         if mn_holds or nm_holds:
-            # torder_leq_intro or torder_geq_intro: 
+            # t_preferSecond_intro or t_preferFirst_intro: 
             # Check tstar from lower to upper
-            v = 'leq' if mn_holds else 'geq'
+            v = 'preferSecond' if mn_holds else 'preferFirst'
             star_holds, star_name = star(M, N) if mn_holds else star(N, M)
             return '(%s, %s)' % (v, bool_coq(star_holds)), \
-                'apply (torder_%s_intro _ %s _ _ %s); [exact %s | exact %s | %s].' % (
+                'apply (t_%s_intro _ %s _ _ %s); [exact %s | exact %s | %s].' % (
                     v, O.dec, bool_coq(star_holds), mn_name, nm_name, star_name)
-        # torder_incomparable_intro
-        return '(incomparable, false)', \
-            'apply (torder_incomparable_intro _ %s); [exact %s | exact %s].' % (O.dec, mn_name, nm_name)
+        # t_undecided_intro
+        return '(undecided, false)', \
+            'apply (t_undecided_intro _ %s); [exact %s | exact %s].' % (O.dec, mn_name, nm_name)
 
 
 # ---------------------------------------------------------------------------

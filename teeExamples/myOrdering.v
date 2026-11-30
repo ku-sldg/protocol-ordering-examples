@@ -17,23 +17,23 @@ Require Import ProtocolOrderingExamples.P4.
 
 Require Import ProtocolOrderingExamples.myOrderingHelper.
 
-Lemma advOrder_P1_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P2 = geq.
+Lemma advOrder_P1_vs_P2 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P2 = preferFirst.
 Proof.
-    apply (order_geq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferFirst_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact nleq_advOrder_P1_vs_P2 | exact leq_advOrder_P2_vs_P1].
 Qed.
 
-Lemma advOrder_P2_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P3 = equiv.
+Lemma advOrder_P2_vs_P3 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P2 P3 = either.
 Proof.
-    apply (order_equiv_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (either_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P2_vs_P3 | exact leq_advOrder_P3_vs_P2].
 Qed.
 
-Lemma advOrder_P1_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P4 = leq.
+Lemma advOrder_P1_vs_P4 : @order_fix _ _ (makeTrianglelefteqDec eqDec_components advOrder) P1 P4 = preferSecond.
 Proof.
-    apply (order_leq_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
+    apply (preferSecond_intro _ (makeTrianglelefteqDec eqDec_components advOrder) (makeTrianglelefteq_reflexive advOrder)
         trianglelefteq_antisymmetric (makeTrianglelefteq_transitive advOrder));
     [exact leq_advOrder_P1_vs_P4 | exact nleq_advOrder_P4_vs_P1].
 Qed.

@@ -9,10 +9,14 @@ Require Import ProtocolOrderingExamples.components.
 Definition advOrder_base : list (tauTaggedLabel components * tauTaggedLabel components) := 
     (blankTag _ (cor _ vc), blankTag _ (cor _ ker)) ::
     (blankTag _ (cor _ vc), blankTag _ (cor _ vcm)) ::
-    (blankTag _ (cor _ vcm), blankTag _ (cor _ lkim)) ::    
+    (blankTag _ (cor _ ker), blankTag _ (cor _ lkim)) ::
+    (blankTag _ (cor _ vcm), blankTag _ (cor _ mm)) ::
+    (blankTag _ (cor _ lkim), blankTag _ (cor _ mm)) ::
     (tauTag _ (cor _ vc), tauTag _ (cor _ ker)) ::
     (tauTag _ (cor _ vc), tauTag _ (cor _ vcm)) ::
-    (tauTag _ (cor _ vcm), tauTag _ (cor _ lkim)) ::
+    (tauTag _ (cor _ ker), tauTag _ (cor _ lkim)) ::
+    (tauTag _ (cor _ vcm), tauTag _ (cor _ mm)) ::
+    (tauTag _ (cor _ lkim), tauTag _ (cor _ mm)) ::
     nil.
 
 Lemma trianglelefteq_base_antisymmetric : forall t1 t2,
