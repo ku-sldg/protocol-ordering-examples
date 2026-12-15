@@ -31,8 +31,8 @@ depends(P, C, hw, rtm) => false.
 l(V) = cor(hw, rtm) => false.
 
 
-m4_include(`P2.gli')m4_dnl
+m4_include(`P2a.gli')m4_dnl
 
-m4_include(`P2_dist.gli')m4_dnl
+m4_include(`P2a_dist.gli')m4_dnl
 
 m4_include(`thy.gli')m4_dnl

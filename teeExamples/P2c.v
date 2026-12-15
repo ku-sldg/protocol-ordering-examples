@@ -8,15 +8,15 @@ Definition A0 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(4,0) :: (3,1) :: (1,0) :: (5,0) :: (2,3) :: nil ;
+		(4,0) :: (1,2) :: (2,0) :: (5,0) :: (3,1) :: nil ;
 	label := fun ev =>
 		match ev with
 		| 4 => inr (cor _ app)
 		| 0 => inl (msp _ rtlib app)
-		| 3 => inl (msp _ rtm appm)
 		| 1 => inl (msp _ appm rtlib)
-		| 5 => inr (cor _ nwk)
 		| 2 => inl (msp _ pxy rtlib)
+		| 5 => inr (cor _ nwk)
+		| 3 => inl (msp _ rtm appm)
 		| _ => inl (ms _)
 		end ;
 	eqDec_event := 
@@ -30,14 +30,14 @@ Definition A1 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(5,0) :: (3,1) :: (1,5) :: (2,3) :: (4,0) :: nil ;
+		(5,0) :: (1,2) :: (2,5) :: (3,1) :: (4,0) :: nil ;
 	label := fun ev =>
 		match ev with
 		| 5 => inr (cor _ rtlib)
 		| 0 => inl (msp _ rtlib app)
-		| 3 => inl (msp _ rtm appm)
 		| 1 => inl (msp _ appm rtlib)
 		| 2 => inl (msp _ pxy rtlib)
+		| 3 => inl (msp _ rtm appm)
 		| 4 => inr (cor _ app)
 		| _ => inl (ms _)
 		end ;
@@ -52,15 +52,15 @@ Definition A2 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(5,1) :: (1,0) :: (3,6) :: (6,1) :: (2,5) :: (2,3) :: (4,0) :: nil ;
+		(5,2) :: (2,0) :: (1,5) :: (3,1) :: (6,2) :: (4,0) :: nil ;
 	label := fun ev =>
 		match ev with
 		| 5 => inr (cor _ rtlib)
-		| 1 => inl (msp _ appm rtlib)
-		| 0 => inl (msp _ rtlib app)
-		| 3 => inl (msp _ rtm appm)
-		| 6 => inr (cor _ appm)
 		| 2 => inl (msp _ pxy rtlib)
+		| 0 => inl (msp _ rtlib app)
+		| 1 => inl (msp _ appm rtlib)
+		| 3 => inl (msp _ rtm appm)
+		| 6 => inr (cor _ pxy)
 		| 4 => inr (cor _ app)
 		| _ => inl (ms _)
 		end ;
@@ -75,16 +75,17 @@ Definition A3 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(5,1) :: (1,0) :: (3,1) :: (2,5) :: (2,3) :: (4,0) :: (6,1) :: nil ;
+		(5,1) :: (1,2) :: (2,0) :: (3,6) :: (6,1) :: (4,0) :: (7,2) :: nil ;
 	label := fun ev =>
 		match ev with
 		| 5 => inr (cor _ rtlib)
 		| 1 => inl (msp _ appm rtlib)
+		| 2 => inl (msp _ pxy rtlib)
 		| 0 => inl (msp _ rtlib app)
 		| 3 => inl (msp _ rtm appm)
-		| 2 => inl (msp _ pxy rtlib)
+		| 6 => inr (cor _ appm)
 		| 4 => inr (cor _ app)
-		| 6 => inr (cor _ swk)
+		| 7 => inr (cor _ pxy)
 		| _ => inl (ms _)
 		end ;
 	eqDec_event := 
@@ -98,17 +99,17 @@ Definition A4 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(7,1) :: (1,0) :: (5,2) :: (2,3) :: (3,1) :: (4,0) :: (6,2) :: nil ;
+		(6,1) :: (1,2) :: (5,1) :: (2,0) :: (3,1) :: (7,2) :: (4,0) :: nil ;
 	label := fun ev =>
 		match ev with
-		| 7 => inr (cor _ swk)
+		| 6 => inr (cor _ swk)
 		| 1 => inl (msp _ appm rtlib)
-		| 0 => inl (msp _ rtlib app)
-		| 5 => inr (cor _ rtlib)
 		| 2 => inl (msp _ pxy rtlib)
+		| 5 => inr (cor _ rtlib)
+		| 0 => inl (msp _ rtlib app)
 		| 3 => inl (msp _ rtm appm)
+		| 7 => inr (cor _ pxy)
 		| 4 => inr (cor _ app)
-		| 6 => inr (cor _ pxy)
 		| _ => inl (ms _)
 		end ;
 	eqDec_event := 
@@ -122,17 +123,18 @@ Definition A5 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(5,2) :: (2,3) :: (3,7) :: (7,1) :: (1,0) :: (4,0) :: (6,2) :: nil ;
+		(5,1) :: (1,7) :: (7,2) :: (3,6) :: (6,1) :: (2,8) :: (8,0) :: (4,0) :: nil ;
 	label := fun ev =>
 		match ev with
 		| 5 => inr (cor _ rtlib)
+		| 1 => inl (msp _ appm rtlib)
+		| 7 => inr (rep _ rtlib)
 		| 2 => inl (msp _ pxy rtlib)
 		| 3 => inl (msp _ rtm appm)
-		| 7 => inr (cor _ appm)
-		| 1 => inl (msp _ appm rtlib)
+		| 6 => inr (cor _ appm)
+		| 8 => inr (cor _ rtlib)
 		| 0 => inl (msp _ rtlib app)
 		| 4 => inr (cor _ app)
-		| 6 => inr (cor _ pxy)
 		| _ => inl (ms _)
 		end ;
 	eqDec_event := 
@@ -146,18 +148,18 @@ Definition A6 : attackgraph components :=
 	event := 
 		nat ;
 	edges :=
-		(5,2) :: (2,3) :: (2,7) :: (3,1) :: (1,8) :: (7,1) :: (8,0) :: (4,0) :: (6,2) :: nil ;
+		(6,1) :: (1,7) :: (5,1) :: (7,2) :: (3,1) :: (2,8) :: (8,0) :: (4,0) :: nil ;
 	label := fun ev =>
 		match ev with
+		| 6 => inr (cor _ swk)
+		| 1 => inl (msp _ appm rtlib)
+		| 7 => inr (rep _ rtlib)
 		| 5 => inr (cor _ rtlib)
 		| 2 => inl (msp _ pxy rtlib)
 		| 3 => inl (msp _ rtm appm)
-		| 7 => inr (rep _ rtlib)
-		| 1 => inl (msp _ appm rtlib)
 		| 8 => inr (cor _ rtlib)
 		| 0 => inl (msp _ rtlib app)
 		| 4 => inr (cor _ app)
-		| 6 => inr (cor _ pxy)
 		| _ => inl (ms _)
 		end ;
 	eqDec_event := 
@@ -166,5 +168,5 @@ Definition A6 : attackgraph components :=
 		eqDec_components
 |}.
 
-Definition P2 : list (attackgraph components) := 
+Definition P2c : list (attackgraph components) := 
 	A0 :: A1 :: A2 :: A3 :: A4 :: A5 :: A6 :: nil.

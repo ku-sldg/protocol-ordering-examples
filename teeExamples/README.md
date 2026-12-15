@@ -20,24 +20,36 @@ Investigates the relative strength of direct Trusted Execution Environment (TEE)
 | Name | Protocol | Description |
 | --- | --- | --- |
 | `P1` | `ms(rtm,appm) +<+ ms(appm,app)` | Direct TEE |
-| `P2` | `ms(pxy,rtlib) +<+ ms(rtm,appm) +<+ ms(appm,rtlib) +<+ ms(rtlib,app)` | Proxy-mediated |
-| `P3` | `ms(rtm,appm) +<+ ms(appm,rtlib) +<+ ms(rtlib,app)`| Without proxy |
-| `P4` | `ms(pxy,rtlib) +<+ ms(rtm,appm) +<+ ms(appm,app) +<+ ms(appm,rtlib) +<+ ms(rtlib,app)` | Direct and proxy |
+| `P2a` | `ms(pxy,rtlib) +<+ ms(rtm,appm) +<+ ms(appm,rtlib) +<+ ms(rtlib,app)` | Proxy checks the library before the TEE runs |
+| `P2b` | `ms(rtm,appm) +<+ ms(pxy,rtlib) +<+ ms(appm,rtlib) +<+ ms(rtlib,app)` | Proxy checks the library after the root of trust measures the TEE |
+| `P2c` | `ms(rtm,appm) +<+ ms(appm,rtlib) +<+ ms(pxy,rtlib) +<+ ms(rtlib,app)` | Proxy checks the library after the TEE measures the library |
+| `P2d` | `ms(rtm,appm) +<+ ms(appm,rtlib) +<+ ms(rtlib,app) +<+ ms(pxy,rtlib)` | Proxy checks the library after the library measures the application |
+| `P3` | `ms(rtm,appm) +<+ ms(appm,rtlib) +<+ ms(rtlib,app)` | Library-mediated, without the proxy |
 
 
-## Adversary ordering
+## Adversary action orderings
 
-Corrupting normal-world components is easier than secure-world components.
+Corrupting normal-world components is easier than corrupting secure-world components.
 
-`c(nwk) <= c(swk),  c(rtlib) <= c(appm)`
+| Name | Judgments | Description |
+| --- | --- | --- |
+| `Counterpart` | `c(nwk)`$\trianglelefteq$`c(swk)`,  `c(rtlib)`$\trianglelefteq$`c(appm)` | Each normal-world component is at most as difficult to corrupt as its secure-world counterpart |
+| `Kernel` | `c(nwk)`$\trianglelefteq$`c(appm)`,  `Counterpart` | The normal-world kernel is at most as difficult to corrupt as every secure-world component |
+| `World` | `c(rtlib)`$\trianglelefteq$`c(swk)`,  `Kernel` | Every normal-world component is at most as difficult to corrupt as every secure-world component |
 
-## Results
 
-| Result | |
-| --- | --- | 
-| `P1 >= P2` | Proxy-mediated is worse than direct TEE |
-| `P2 = P3` | The proxy's check adds nothing |
-| `P1 <= P4` | Restoring the direct measurement of `app` reverses the regression
+## Verdicts
+
+| Verdict | Adversary Ordering | Description |
+| --- | --- | --- |
+| `P2a` $\leftrightarrow$ `P2b` $\leftrightarrow$ `P2c` | All | Where the proxy checks the library makes no difference, as long as the check comes before the library measures the application |
+| `P2a` $\rightarrow$ `P2d` | All | Checking the library after it measures the application is better than checking it early |
+| `P2a` $\leftrightarrow$ `P3` | All | An early proxy check adds nothing |
+| `P2d` $\leftarrow$ `P3` | All | A late proxy check strengthens library-mediated attestation |
+| `P1` $\leftarrow$ `P3` | All | Routing through the library is worse than direct TEE |
+| `P1` $\leftarrow$ `P2a` | All | An early proxy check does not recover the loss |
+| `P1` $\parallel$ `P2d` | `Counterpart` | Comparing only counterparts, a late proxy check makes the proxy route incomparable to direct TEE |
+| `P1` $\leftarrow$ `P2d` | `Kernel`, `World` | Once the normal-world kernel is at most as difficult to corrupt as the TEE, even a late proxy check is worse than direct TEE |
 
 ## Reproducing
 ```

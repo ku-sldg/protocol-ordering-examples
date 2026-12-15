@@ -10,122 +10,565 @@ Require Import AttestationProtocolOrdering.make_adversary_ordering.
 Require Import ProtocolOrderingExamples.components.
 Require Import ProtocolOrderingExamples.advOrder.
 
-Require Import ProtocolOrderingExamples.P1.
-Require Import ProtocolOrderingExamples.P2.
+Require Import ProtocolOrderingExamples.P2a.
+Require Import ProtocolOrderingExamples.P2b.
+Require Import ProtocolOrderingExamples.P2c.
+Require Import ProtocolOrderingExamples.P2d.
 Require Import ProtocolOrderingExamples.P3.
-Require Import ProtocolOrderingExamples.P4.
+Require Import ProtocolOrderingExamples.P1.
 
-Lemma nleq_advOrder_P1_vs_P2 : ~ set_ordering.leq (makeTrianglelefteq advOrder) P1 P2.
+Lemma leq_advOrder_counterpart_P2a_vs_P2b : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2a P2b.
 Proof.
-    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2.A0); [in_at 0 | reflexivity |].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 P2.A0 (3 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 P2.A0 (3 :: nil : list nat)|].
+    apply (leq_intro _ _ _ (P2b.A0 :: P2b.A1 :: P2b.A2 :: P2b.A3 :: P2b.A4 :: P2b.A5 :: P2b.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
     apply Forall_nil.
 Qed.
 
-Lemma leq_advOrder_P2_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder) P2 P1.
+Lemma leq_advOrder_counterpart_P2b_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2b P2a.
 Proof.
-    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P2.A1 1 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P2.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A1 1 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2b.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
     apply Forall_nil.
 Qed.
 
-Lemma leq_advOrder_P2_vs_P3 : set_ordering.leq (makeTrianglelefteq advOrder) P2 P3.
+Lemma leq_advOrder_counterpart_P2a_vs_P2c : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2a P2c.
+Proof.
+    apply (leq_intro _ _ _ (P2c.A0 :: P2c.A1 :: P2c.A2 :: P2c.A3 :: P2c.A4 :: P2c.A5 :: P2c.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_counterpart_P2c_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2c P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A1 1 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2c.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_counterpart_P2a_vs_P2d : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2a P2d.
+Proof.
+    apply (leq_intro _ _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_counterpart_P2d_vs_P2a : ~ set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2d P2a.
+Proof.
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P2a.A1); [in_at 1 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A0 P2a.A1 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A1 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A2 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A3 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A4 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A5 P2a.A1 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A6 P2a.A1 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A7 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A8 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_counterpart_P2a_vs_P3 : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2a P3.
 Proof.
     apply (leq_intro _ _ _ (P3.A0 :: P3.A1 :: P3.A2 :: P3.A3 :: nil)); [reflexivity|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P2.A1 1 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P2.A0 0 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P2.A1 1 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P2.A0 0 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
     apply Forall_nil.
 Qed.
 
-Lemma leq_advOrder_P3_vs_P2 : set_ordering.leq (makeTrianglelefteq advOrder) P3 P2.
+Lemma leq_advOrder_counterpart_P3_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P3 P2a.
 Proof.
-    apply (leq_intro _ _ _ (P2.A0 :: P2.A1 :: P2.A2 :: P2.A3 :: P2.A4 :: P2.A5 :: P2.A6 :: nil)); [reflexivity|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A1 1 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A0 0 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P3.A0 0 ((3,4) :: (4,8) :: nil : list (nat * nat))|].
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,8) :: nil : list (nat * nat))|].
     apply Forall_nil.
 Qed.
 
-Lemma leq_advOrder_P1_vs_P4 : set_ordering.leq (makeTrianglelefteq advOrder) P1 P4.
+Lemma nleq_advOrder_counterpart_P2d_vs_P3 : ~ set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2d P3.
 Proof.
-    apply (leq_intro _ _ _ (P4.A0 :: P4.A1 :: P4.A2 :: P4.A3 :: P4.A4 :: P4.A5 :: P4.A6 :: P4.A7 :: P4.A8 :: P4.A9 :: P4.A10 :: P4.A11 :: P4.A12 :: P4.A13 :: P4.A14 :: P4.A15 :: P4.A16 :: P4.A17 :: P4.A18 :: P4.A19 :: P4.A20 :: P4.A21 :: P4.A22 :: P4.A23 :: P4.A24 :: P4.A25 :: P4.A26 :: P4.A27 :: P4.A28 :: P4.A29 :: P4.A30 :: P4.A31 :: nil)); [reflexivity|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,8) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,8) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,8) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,8) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,9) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,9) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,9) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,9) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A1 1 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
-    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder) P1.A0 0 ((2,5) :: (3,7) :: nil : list (nat * nat))|].
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P3.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A0 P3.A0 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A1 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A2 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A3 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A4 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A5 P3.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A6 P3.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A7 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A8 P3.A0 (6 :: nil : list nat)|].
     apply Forall_nil.
 Qed.
 
-Lemma nleq_advOrder_P4_vs_P1 : ~ set_ordering.leq (makeTrianglelefteq advOrder) P4 P1.
+Lemma leq_advOrder_counterpart_P3_vs_P2d : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P3 P2d.
 Proof.
-    apply (not_leq_intro _ _ (P4.A0 :: P4.A1 :: P4.A2 :: P4.A3 :: P4.A4 :: P4.A5 :: P4.A6 :: P4.A7 :: P4.A8 :: P4.A9 :: P4.A10 :: P4.A11 :: P4.A12 :: P4.A13 :: P4.A14 :: P4.A15 :: P4.A16 :: P4.A17 :: P4.A18 :: P4.A19 :: P4.A20 :: P4.A21 :: P4.A22 :: P4.A23 :: P4.A24 :: P4.A25 :: P4.A26 :: P4.A27 :: P4.A28 :: P4.A29 :: P4.A30 :: P4.A31 :: nil) _ P1.A0); [in_at 0 | reflexivity |].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A0 P1.A0 (6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A1 P1.A0 (7 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A2 P1.A0 (6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A3 P1.A0 (7 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A4 P1.A0 (7 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A5 P1.A0 (7 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A6 P1.A0 (7 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A7 P1.A0 (8 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A8 P1.A0 (6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A9 P1.A0 (8 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A10 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A11 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A12 P1.A0 (7 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A13 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A14 P1.A0 (7 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A15 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A16 P1.A0 (8 :: 6 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A17 P1.A0 (9 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A18 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A19 P1.A0 (9 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A20 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A21 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A22 P1.A0 (9 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A23 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A24 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A25 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A26 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A27 P1.A0 (9 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A28 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A29 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A30 P1.A0 (8 :: nil : list nat)|].
-    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder) P4.A31 P1.A0 (9 :: nil : list nat)|].
+    apply (leq_intro _ _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_counterpart_P1_vs_P3 : ~ set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P1 P3.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P3.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P1.A0 P3.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P1.A1 P3.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_counterpart_P3_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P3 P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A0 0 ((3,2) :: (4,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P3.A1 1 ((3,2) :: (4,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_counterpart_P1_vs_P2a : ~ set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P1 P2a.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2a.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P1.A0 P2a.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P1.A1 P2a.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_counterpart_P2a_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2a P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A1 1 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2a.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_counterpart_P1_vs_P2d : ~ set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P1 P2d.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2d.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P1.A0 P2d.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P1.A1 P2d.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_counterpart_P2d_vs_P1 : ~ set_ordering.leq (makeTrianglelefteq advOrder_counterpart) P2d P1.
+Proof.
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P1.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A0 P1.A0 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A1 P1.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A2 P1.A0 (5 :: 6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A3 P1.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A4 P1.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A5 P1.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A6 P1.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A7 P1.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_counterpart) P2d.A8 P1.A0 (6 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2a_vs_P2b : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2a P2b.
+Proof.
+    apply (leq_intro _ _ _ (P2b.A0 :: P2b.A1 :: P2b.A2 :: P2b.A3 :: P2b.A4 :: P2b.A5 :: P2b.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2b_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2b P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2b.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2a_vs_P2c : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2a P2c.
+Proof.
+    apply (leq_intro _ _ _ (P2c.A0 :: P2c.A1 :: P2c.A2 :: P2c.A3 :: P2c.A4 :: P2c.A5 :: P2c.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2c_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2c P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2c.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2a_vs_P2d : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2a P2d.
+Proof.
+    apply (leq_intro _ _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_kernel_P2d_vs_P2a : ~ set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2d P2a.
+Proof.
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P2a.A1); [in_at 1 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A0 P2a.A1 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A1 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A2 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A3 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A4 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A5 P2a.A1 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A6 P2a.A1 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A7 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A8 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2a_vs_P3 : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2a P3.
+Proof.
+    apply (leq_intro _ _ _ (P3.A0 :: P3.A1 :: P3.A2 :: P3.A3 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A1 1 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P3_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P3 P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_kernel_P2d_vs_P3 : ~ set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2d P3.
+Proof.
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P3.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A0 P3.A0 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A1 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A2 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A3 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A4 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A5 P3.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A6 P3.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A7 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A8 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P3_vs_P2d : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P3 P2d.
+Proof.
+    apply (leq_intro _ _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_kernel_P1_vs_P3 : ~ set_ordering.leq (makeTrianglelefteq advOrder_kernel) P1 P3.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P3.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P1.A0 P3.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P1.A1 P3.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P3_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P3 P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A0 0 ((3,2) :: (4,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P3.A1 1 ((3,2) :: (4,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_kernel_P1_vs_P2a : ~ set_ordering.leq (makeTrianglelefteq advOrder_kernel) P1 P2a.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2a.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P1.A0 P2a.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P1.A1 P2a.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2a_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2a P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2a.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_kernel_P1_vs_P2d : ~ set_ordering.leq (makeTrianglelefteq advOrder_kernel) P1 P2d.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2d.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P1.A0 P2d.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_kernel) P1.A1 P2d.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_kernel_P2d_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_kernel) P2d P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_kernel) P2d.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2a_vs_P2b : set_ordering.leq (makeTrianglelefteq advOrder_world) P2a P2b.
+Proof.
+    apply (leq_intro _ _ _ (P2b.A0 :: P2b.A1 :: P2b.A2 :: P2b.A3 :: P2b.A4 :: P2b.A5 :: P2b.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2b_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_world) P2b P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2b.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2a_vs_P2c : set_ordering.leq (makeTrianglelefteq advOrder_world) P2a P2c.
+Proof.
+    apply (leq_intro _ _ _ (P2c.A0 :: P2c.A1 :: P2c.A2 :: P2c.A3 :: P2c.A4 :: P2c.A5 :: P2c.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2c_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_world) P2c P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A0 0 ((4,4) :: (5,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2c.A1 1 ((4,4) :: (5,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2a_vs_P2d : set_ordering.leq (makeTrianglelefteq advOrder_world) P2a P2d.
+Proof.
+    apply (leq_intro _ _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,4) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,4) :: (5,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_world_P2d_vs_P2a : ~ set_ordering.leq (makeTrianglelefteq advOrder_world) P2d P2a.
+Proof.
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P2a.A1); [in_at 1 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A0 P2a.A1 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A1 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A2 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A3 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A4 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A5 P2a.A1 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A6 P2a.A1 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A7 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A8 P2a.A1 (6 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2a_vs_P3 : set_ordering.leq (makeTrianglelefteq advOrder_world) P2a P3.
+Proof.
+    apply (leq_intro _ _ _ (P3.A0 :: P3.A1 :: P3.A2 :: P3.A3 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A1 1 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,3) :: (5,4) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,3) :: (5,5) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P3_vs_P2a : set_ordering.leq (makeTrianglelefteq advOrder_world) P3 P2a.
+Proof.
+    apply (leq_intro _ _ _ (P2a.A0 :: P2a.A1 :: P2a.A2 :: P2a.A3 :: P2a.A4 :: P2a.A5 :: P2a.A6 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,7) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,8) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_world_P2d_vs_P3 : ~ set_ordering.leq (makeTrianglelefteq advOrder_world) P2d P3.
+Proof.
+    apply (not_leq_intro _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil) _ P3.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A0 P3.A0 (5 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A1 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A2 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A3 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A4 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A5 P3.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A6 P3.A0 (7 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A7 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A8 P3.A0 (6 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P3_vs_P2d : set_ordering.leq (makeTrianglelefteq advOrder_world) P3 P2d.
+Proof.
+    apply (leq_intro _ _ _ (P2d.A0 :: P2d.A1 :: P2d.A2 :: P2d.A3 :: P2d.A4 :: P2d.A5 :: P2d.A6 :: P2d.A7 :: P2d.A8 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,5) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,4) :: (4,6) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_world_P1_vs_P3 : ~ set_ordering.leq (makeTrianglelefteq advOrder_world) P1 P3.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P3.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P1.A0 P3.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P1.A1 P3.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P3_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_world) P3 P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A0 0 ((3,2) :: (4,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P3.A1 1 ((3,2) :: (4,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_world_P1_vs_P2a : ~ set_ordering.leq (makeTrianglelefteq advOrder_world) P1 P2a.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2a.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P1.A0 P2a.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P1.A1 P2a.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2a_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_world) P2a P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2a.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_nil.
+Qed.
+
+Lemma nleq_advOrder_world_P1_vs_P2d : ~ set_ordering.leq (makeTrianglelefteq advOrder_world) P1 P2d.
+Proof.
+    apply (not_leq_intro _ _ (P1.A0 :: P1.A1 :: nil) _ P2d.A0); [in_at 0 | reflexivity |].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P1.A0 P2d.A0 (3 :: nil : list nat)|].
+    apply Forall_cons; [by_hall (makeTrianglelefteqDec eqDec_components advOrder_world) P1.A1 P2d.A0 (3 :: nil : list nat)|].
+    apply Forall_nil.
+Qed.
+
+Lemma leq_advOrder_world_P2d_vs_P1 : set_ordering.leq (makeTrianglelefteq advOrder_world) P2d P1.
+Proof.
+    apply (leq_intro _ _ _ (P1.A0 :: P1.A1 :: nil)); [reflexivity|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
+    apply Forall_cons; [by_map (makeTrianglelefteqDec eqDec_components advOrder_world) P2d.A0 0 ((4,2) :: (5,3) :: nil : list (nat * nat))|].
     apply Forall_nil.
 Qed.
