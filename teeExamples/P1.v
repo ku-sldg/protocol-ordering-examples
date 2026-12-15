@@ -5,8 +5,10 @@ Require Import ProtocolOrderingExamples.components.
 
 Definition A0 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		3 :: 0 :: 2 :: 1 :: nil ;
 	edges :=
 		(3,0) :: (2,0) :: (1,3) :: nil ;
 	label := fun ev =>
@@ -25,8 +27,10 @@ Definition A0 : attackgraph components :=
 
 Definition A1 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		2 :: 0 :: 1 :: 3 :: nil ;
 	edges :=
 		(2,0) :: (1,0) :: (3,0) :: nil ;
 	label := fun ev =>

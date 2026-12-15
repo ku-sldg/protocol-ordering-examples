@@ -84,8 +84,15 @@ if len(sys.argv) == 3 :
                     f.write('Definition A' + str(i) + ' : attackgraph components := \n')
                     f.write('{|\n')
 
-                    f.write('\tevent := \n')
+                    f.write('\teventT := \n')
                     f.write('\t\tnat ;\n')
+
+                    f.write('\tevents :=\n')
+                    f.write('\t\t')
+                    for node in allNodes[i]:
+                        f.write(node[0])
+                        f.write(' :: ')
+                    f.write('nil ;\n')
 
                     f.write('\tedges :=\n')
                     f.write('\t\t')

@@ -109,7 +109,7 @@ Require Import ProtocolOrderingExamples.<basename>.
 ```
 Options for `<libname>` are *attackgraph*, *attackgraph_normalization*, *attackgraph_adversary*,
 *adversary_ordering*, *make_adversary_ordering*, *attackgraph_ordering*, *set_ordering*, 
-*set_relationship*, *trace_ordering*, and *trace_relationship*.
+*set_verdict*, *trace_ordering*, and *trace_verdict*.
 
 
 

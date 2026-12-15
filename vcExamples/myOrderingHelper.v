@@ -4,7 +4,7 @@ Require Import Coq.Lists.List.
 
 Require Import AttestationProtocolOrdering.attackgraph_ordering.
 Require Import AttestationProtocolOrdering.set_ordering.
-Require Import AttestationProtocolOrdering.set_relationship.
+Require Import AttestationProtocolOrdering.set_verdict.
 Require Import AttestationProtocolOrdering.make_adversary_ordering.
 
 Require Import ProtocolOrderingExamples.components.

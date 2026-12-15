@@ -5,8 +5,10 @@ Require Import ProtocolOrderingExamples.components.
 
 Definition A0 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 0 :: 5 :: 3 :: 2 :: 1 :: 4 :: nil ;
 	edges :=
 		(6,0) :: (5,0) :: (3,2) :: (3,1) :: (2,0) :: (1,6) :: (4,2) :: (4,1) :: nil ;
 	label := fun ev =>
@@ -28,8 +30,10 @@ Definition A0 : attackgraph components :=
 
 Definition A1 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 0 :: 3 :: 2 :: 1 :: 4 :: 5 :: nil ;
 	edges :=
 		(6,0) :: (3,2) :: (3,1) :: (2,6) :: (4,2) :: (4,1) :: (5,0) :: nil ;
 	label := fun ev =>
@@ -51,8 +55,10 @@ Definition A1 : attackgraph components :=
 
 Definition A2 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 0 :: 1 :: 5 :: 3 :: 7 :: 2 :: 4 :: nil ;
 	edges :=
 		(6,0) :: (6,1) :: (5,0) :: (3,7) :: (3,2) :: (7,1) :: (2,0) :: (4,1) :: (4,2) :: nil ;
 	label := fun ev =>
@@ -75,8 +81,10 @@ Definition A2 : attackgraph components :=
 
 Definition A3 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 2 :: 0 :: 3 :: 1 :: 4 :: 7 :: 5 :: nil ;
 	edges :=
 		(6,2) :: (2,0) :: (3,2) :: (3,1) :: (4,1) :: (4,7) :: (7,2) :: (5,0) :: nil ;
 	label := fun ev =>
@@ -99,8 +107,10 @@ Definition A3 : attackgraph components :=
 
 Definition A4 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 0 :: 7 :: 5 :: 3 :: 2 :: 4 :: 1 :: nil ;
 	edges :=
 		(6,0) :: (0,7) :: (5,0) :: (3,2) :: (2,0) :: (4,2) :: (7,1) :: nil ;
 	label := fun ev =>

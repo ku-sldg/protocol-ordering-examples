@@ -5,8 +5,10 @@ Require Import ProtocolOrderingExamples.components.
 
 Definition A0 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		4 :: 0 :: 1 :: 2 :: 5 :: 3 :: nil ;
 	edges :=
 		(4,0) :: (1,2) :: (2,0) :: (5,0) :: (3,1) :: nil ;
 	label := fun ev =>
@@ -27,8 +29,10 @@ Definition A0 : attackgraph components :=
 
 Definition A1 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		5 :: 0 :: 1 :: 2 :: 3 :: 4 :: nil ;
 	edges :=
 		(5,0) :: (1,2) :: (2,5) :: (3,1) :: (4,0) :: nil ;
 	label := fun ev =>
@@ -49,8 +53,10 @@ Definition A1 : attackgraph components :=
 
 Definition A2 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		5 :: 2 :: 0 :: 1 :: 3 :: 6 :: 4 :: nil ;
 	edges :=
 		(5,2) :: (2,0) :: (1,5) :: (3,1) :: (6,2) :: (4,0) :: nil ;
 	label := fun ev =>
@@ -72,8 +78,10 @@ Definition A2 : attackgraph components :=
 
 Definition A3 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		5 :: 1 :: 2 :: 0 :: 3 :: 6 :: 4 :: 7 :: nil ;
 	edges :=
 		(5,1) :: (1,2) :: (2,0) :: (3,6) :: (6,1) :: (4,0) :: (7,2) :: nil ;
 	label := fun ev =>
@@ -96,8 +104,10 @@ Definition A3 : attackgraph components :=
 
 Definition A4 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 1 :: 2 :: 5 :: 0 :: 3 :: 7 :: 4 :: nil ;
 	edges :=
 		(6,1) :: (1,2) :: (5,1) :: (2,0) :: (3,1) :: (7,2) :: (4,0) :: nil ;
 	label := fun ev =>
@@ -120,8 +130,10 @@ Definition A4 : attackgraph components :=
 
 Definition A5 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		5 :: 1 :: 7 :: 2 :: 3 :: 6 :: 8 :: 0 :: 4 :: nil ;
 	edges :=
 		(5,1) :: (1,7) :: (7,2) :: (3,6) :: (6,1) :: (2,8) :: (8,0) :: (4,0) :: nil ;
 	label := fun ev =>
@@ -145,8 +157,10 @@ Definition A5 : attackgraph components :=
 
 Definition A6 : attackgraph components := 
 {|
-	event := 
+	eventT := 
 		nat ;
+	events :=
+		6 :: 1 :: 7 :: 5 :: 2 :: 3 :: 8 :: 0 :: 4 :: nil ;
 	edges :=
 		(6,1) :: (1,7) :: (5,1) :: (7,2) :: (3,1) :: (2,8) :: (8,0) :: (4,0) :: nil ;
 	label := fun ev =>

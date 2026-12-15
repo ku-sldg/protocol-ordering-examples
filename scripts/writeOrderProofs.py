@@ -268,9 +268,9 @@ class OrderingFile:
                 'Require Import AttestationProtocolOrdering.set_ordering.']
         if self.traces:
             head.append('Require Import AttestationProtocolOrdering.trace_ordering.')
-        head.append('Require Import AttestationProtocolOrdering.set_relationship.')
+        head.append('Require Import AttestationProtocolOrdering.set_verdict.')
         if self.traces:
-            head.append('Require Import AttestationProtocolOrdering.trace_relationship.')
+            head.append('Require Import AttestationProtocolOrdering.trace_verdict.')
         head += ['Require Import AttestationProtocolOrdering.make_adversary_ordering.',
                  '',
                  'Require Import ProtocolOrderingExamples.components.',
