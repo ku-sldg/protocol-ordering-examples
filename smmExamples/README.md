@@ -36,7 +36,7 @@ There is no static counterpart to `P5`.
 
 ## Adversary ordering
 
-Corrupting SMM is easier than any of the other measured component including STM.
+Corrupting SMM is easier than any of the other measured component (except for the application) including STM.
 
 `c(smm) <= c(bios),  c(smm) <= c(boot),  c(smm) <= c(ker),  c(smm) <= c(sinit),  c(smm) <= c(mle),  c(smm) <= c(stm)`
 
